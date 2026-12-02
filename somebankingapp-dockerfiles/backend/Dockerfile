@@ -4,8 +4,5 @@ RUN apt-get update && apt-get install -y --no-install-recommends git \
 WORKDIR /src
 RUN git clone -b develop https://github.com/mmenapace/SomeBankingApp .
 WORKDIR /src/backend
-RUN pip install --no-cache-dir \
-    fastapi \
-    sqlalchemy \
-    uvicorn
+RUN pip install --no-cache-dir -r requirements.txt
 CMD ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
